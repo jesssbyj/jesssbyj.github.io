@@ -3,28 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>jesssbyj</title>
-  <meta name="description" content="jesssbyj의 개인 홈페이지">
+  <title>jesssbyj · 유아 영어 교육</title>
+  <meta name="description" content="놀이와 그림책으로 아이들이 영어와 친해지도록 돕는 유아 영어 교육자 jesssbyj의 홈페이지">
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <style>
     :root {
-      --bg: #f6f3ee;
-      --ink: #1d1b19;
-      --muted: #6f6a63;
-      --line: #ddd6cc;
-      --accent: #d9542b;
-      --card: #fffdf9;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #151412;
-        --ink: #f1ece4;
-        --muted: #a39d94;
-        --line: #2f2c28;
-        --accent: #ff7a50;
-        --card: #1d1b19;
-      }
+      --bg: #fff8ee;
+      --ink: #2a2522;
+      --muted: #786e66;
+      --line: #f0e2cf;
+      --card: #ffffff;
+      --sun: #ffc93c;
+      --coral: #ff7b6b;
+      --mint: #5cc8a8;
+      --sky: #6aaee8;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -32,59 +25,83 @@
       font-family: "Pretendard", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.7;
+      line-height: 1.75;
       word-break: keep-all;
     }
-    .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+    .wrap { max-width: 820px; margin: 0 auto; padding: 0 24px; }
 
     nav {
       position: sticky; top: 0; z-index: 10;
-      background: color-mix(in srgb, var(--bg) 85%, transparent);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--line);
     }
-    nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 60px; }
-    nav .logo { font-weight: 800; letter-spacing: -0.02em; color: var(--ink); text-decoration: none; }
-    nav .logo span { color: var(--accent); }
+    nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 62px; }
+    nav .logo { font-weight: 800; color: var(--ink); text-decoration: none; letter-spacing: -0.02em; }
+    nav .logo span { color: var(--coral); }
     nav ul { list-style: none; display: flex; gap: 22px; }
-    nav a { color: var(--muted); text-decoration: none; font-size: 15px; }
-    nav a:hover { color: var(--ink); }
+    nav a { color: var(--muted); text-decoration: none; font-size: 15px; font-weight: 500; }
+    nav a:hover { color: var(--coral); }
 
-    header { padding: 96px 0 72px; }
-    .eyebrow { color: var(--accent); font-weight: 600; font-size: 15px; margin-bottom: 14px; }
-    h1 { font-size: clamp(36px, 7vw, 56px); line-height: 1.2; letter-spacing: -0.035em; font-weight: 800; }
-    header p { margin-top: 22px; font-size: 18px; color: var(--muted); max-width: 520px; }
-    .cta { margin-top: 32px; display: flex; gap: 12px; flex-wrap: wrap; }
+    header { padding: 88px 0 72px; position: relative; overflow: hidden; }
+    .abc { position: absolute; font-weight: 900; opacity: .9; pointer-events: none; user-select: none; }
+    .abc.a { color: var(--sun); font-size: 120px; right: 4%; top: 40px; transform: rotate(12deg); }
+    .abc.b { color: var(--mint); font-size: 80px; right: 18%; top: 170px; transform: rotate(-10deg); }
+    .abc.c { color: var(--sky); font-size: 96px; right: 2%; top: 230px; transform: rotate(-4deg); }
+    .eyebrow {
+      display: inline-block; background: var(--sun); color: var(--ink);
+      font-weight: 700; font-size: 14px; padding: 6px 14px; border-radius: 999px; margin-bottom: 20px;
+    }
+    h1 { font-size: clamp(34px, 6.5vw, 54px); line-height: 1.25; letter-spacing: -0.035em; font-weight: 800; position: relative; max-width: 600px; }
+    h1 em { font-style: normal; color: var(--coral); }
+    header p.lead { margin-top: 22px; font-size: 18px; color: var(--muted); max-width: 540px; position: relative; }
+    .cta { margin-top: 32px; display: flex; gap: 12px; flex-wrap: wrap; position: relative; }
     .btn {
-      display: inline-block; padding: 12px 22px; border-radius: 999px;
-      font-weight: 600; font-size: 15px; text-decoration: none; transition: transform .15s;
+      display: inline-block; padding: 13px 24px; border-radius: 999px;
+      font-weight: 700; font-size: 15px; text-decoration: none; transition: transform .15s;
     }
     .btn:hover { transform: translateY(-2px); }
-    .btn.primary { background: var(--ink); color: var(--bg); }
-    .btn.ghost { border: 1px solid var(--line); color: var(--ink); }
+    .btn.primary { background: var(--coral); color: #fff; }
+    .btn.ghost { background: var(--card); border: 2px solid var(--line); color: var(--ink); }
 
-    section { padding: 56px 0; border-top: 1px solid var(--line); }
-    h2 { font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 24px; }
-    section > .wrap > p { font-size: 17px; }
+    section { padding: 64px 0; border-top: 1px dashed var(--line); }
+    h2 { font-size: 28px; letter-spacing: -0.03em; margin-bottom: 8px; }
+    .sub { color: var(--muted); margin-bottom: 28px; }
+    .about p { font-size: 17px; margin-bottom: 14px; }
 
-    .tags { display: flex; flex-wrap: wrap; gap: 10px; }
-    .tag { padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; font-size: 15px; background: var(--card); }
-
-    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
     .card {
-      background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px;
-      transition: border-color .15s, transform .15s;
+      background: var(--card); border: 2px solid var(--line); border-radius: 22px; padding: 24px;
+      transition: transform .15s, border-color .15s;
     }
-    .card:hover { border-color: var(--accent); transform: translateY(-3px); }
-    .card .num { color: var(--accent); font-weight: 700; font-size: 14px; }
-    .card h3 { margin: 8px 0 6px; font-size: 19px; letter-spacing: -0.02em; }
+    .card:hover { transform: translateY(-4px) rotate(-.5deg); }
+    .card .icon {
+      width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center;
+      font-size: 24px; margin-bottom: 14px;
+    }
+    .card h3 { font-size: 19px; letter-spacing: -0.02em; margin-bottom: 6px; }
     .card p { color: var(--muted); font-size: 15px; }
+    .c1 .icon { background: #fff1c9; } .c1:hover { border-color: var(--sun); }
+    .c2 .icon { background: #ffe1dc; } .c2:hover { border-color: var(--coral); }
+    .c3 .icon { background: #d8f4ea; } .c3:hover { border-color: var(--mint); }
+    .c4 .icon { background: #dcecfb; } .c4:hover { border-color: var(--sky); }
 
-    .contact a { color: var(--ink); font-weight: 600; text-decoration-color: var(--accent); text-underline-offset: 4px; }
+    .quote {
+      background: var(--card); border-radius: 24px; padding: 32px; border: 2px solid var(--line);
+      font-size: 20px; font-weight: 600; letter-spacing: -0.02em; text-align: center;
+    }
+    .quote span { color: var(--coral); }
 
-    footer { padding: 40px 0 60px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+    .contact p { font-size: 17px; }
+    .contact a { color: var(--ink); font-weight: 700; text-decoration-color: var(--coral); text-underline-offset: 4px; }
 
-    @media (max-width: 520px) { nav ul { gap: 14px; } header { padding: 64px 0 48px; } }
+    footer { padding: 36px 0 56px; color: var(--muted); font-size: 14px; border-top: 1px dashed var(--line); }
+
+    @media (max-width: 600px) {
+      nav ul { gap: 14px; }
+      header { padding: 64px 0 48px; }
+      .abc.a { font-size: 80px; top: 20px; } .abc.b, .abc.c { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -93,64 +110,81 @@
       <a class="logo" href="#">jesssbyj<span>.</span></a>
       <ul>
         <li><a href="#about">소개</a></li>
-        <li><a href="#projects">프로젝트</a></li>
+        <li><a href="#what">하는 일</a></li>
         <li><a href="#contact">연락</a></li>
       </ul>
     </div>
   </nav>
 
   <header>
+    <span class="abc a" aria-hidden="true">A</span>
+    <span class="abc b" aria-hidden="true">b</span>
+    <span class="abc c" aria-hidden="true">C</span>
     <div class="wrap">
-      <p class="eyebrow">안녕하세요 👋</p>
-      <h1>배우고, 만들고,<br>기록하는 사람입니다.</h1>
-      <p>새로운 도구로 재미있는 것들을 만들어 보고 있어요. 이곳에 제가 만든 것과 배운 것을 하나씩 모아 갑니다.</p>
+      <span class="eyebrow">유아 영어 교육 🌱</span>
+      <h1>아이들이 영어를<br><em>놀이처럼</em> 만나도록 돕습니다.</h1>
+      <p class="lead">노래하고, 그림책을 읽고, 몸으로 놀면서 영어와 자연스럽게 친해지는 시간을 만듭니다. 이곳에 수업 이야기와 아이들과 함께한 활동을 모아 갑니다.</p>
       <div class="cta">
-        <a class="btn primary" href="#projects">만든 것 보기</a>
-        <a class="btn ghost" href="https://github.com/jesssbyj" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn primary" href="#what">하는 일 보기</a>
+        <a class="btn ghost" href="#contact">연락하기</a>
       </div>
     </div>
   </header>
 
-  <section id="about">
+  <section id="about" class="about">
     <div class="wrap">
-      <h2>소개</h2>
-      <p>여기에 자기소개를 적어 주세요. 하는 일, 좋아하는 것, 요즘 관심 있는 주제 등을 두세 문장으로 쓰면 좋아요.</p>
-      <div class="tags" style="margin-top:24px">
-        <span class="tag">AI 도구</span>
-        <span class="tag">웹 만들기</span>
-        <span class="tag">디자인</span>
-        <span class="tag">기록하기</span>
+      <h2>안녕하세요 👋</h2>
+      <p class="sub">유아 영어 교육과 함께하는 jesssbyj입니다.</p>
+      <p>어린아이에게 영어는 공부보다 <strong>즐거운 경험</strong>이어야 한다고 믿어요. 정답을 맞히는 것보다 소리 내어 따라 하고, 웃고, 다시 해 보고 싶어지는 마음이 더 중요하니까요.</p>
+      <p>아이의 속도에 맞춰, 일상 속에서 영어를 자연스럽게 듣고 말할 수 있도록 돕는 방법을 꾸준히 고민하고 나누고 있습니다.</p>
+    </div>
+  </section>
+
+  <section id="what">
+    <div class="wrap">
+      <h2>이런 걸 해요</h2>
+      <p class="sub">아이들과 영어로 노는 여러 가지 방법</p>
+      <div class="grid">
+        <div class="card c1">
+          <div class="icon">📚</div>
+          <h3>영어 그림책 읽기</h3>
+          <p>그림과 이야기로 단어와 표현을 자연스럽게 만나요.</p>
+        </div>
+        <div class="card c2">
+          <div class="icon">🎵</div>
+          <h3>노래와 챈트</h3>
+          <p>리듬에 맞춰 부르며 영어 소리에 귀를 열어요.</p>
+        </div>
+        <div class="card c3">
+          <div class="icon">🧩</div>
+          <h3>놀이 활동</h3>
+          <p>게임, 만들기, 움직임 놀이로 몸으로 익히는 영어.</p>
+        </div>
+        <div class="card c4">
+          <div class="icon">🏡</div>
+          <h3>부모님과 함께</h3>
+          <p>집에서도 쉽게 해 볼 수 있는 영어 놀이 아이디어를 나눠요.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="projects">
+  <section>
     <div class="wrap">
-      <h2>프로젝트</h2>
-      <div class="cards">
-        <div class="card">
-          <div class="num">01</div>
-          <h3>개인 홈페이지</h3>
-          <p>지금 보고 계신 이 페이지. Claude와 함께 만들어 GitHub Pages로 공개했어요.</p>
-        </div>
-        <div class="card">
-          <div class="num">02</div>
-          <h3>다음 프로젝트</h3>
-          <p>준비 중이에요. 곧 여기에 새로운 작업이 올라옵니다.</p>
-        </div>
-      </div>
+      <div class="quote">“영어는 외우는 게 아니라 <span>즐기면서 자라는 것</span>”</div>
     </div>
   </section>
 
   <section id="contact" class="contact">
     <div class="wrap">
-      <h2>연락</h2>
-      <p>함께 이야기 나누고 싶다면 <a href="https://github.com/jesssbyj" target="_blank" rel="noopener">GitHub</a>에서 찾아 주세요.</p>
+      <h2>연락하기</h2>
+      <p class="sub">수업이나 협업, 궁금한 점이 있다면 편하게 연락 주세요.</p>
+      <p>👉 <a href="https://github.com/jesssbyj" target="_blank" rel="noopener">GitHub @jesssbyj</a></p>
     </div>
   </section>
 
   <footer>
-    <div class="wrap">© <span id="y"></span> jesssbyj</div>
+    <div class="wrap">© <span id="y"></span> jesssbyj · 유아 영어 교육</div>
   </footer>
 
   <script>document.getElementById("y").textContent = new Date().getFullYear();</script>
