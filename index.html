@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>jesssbyj</title>
+  <meta name="description" content="jesssbyj의 개인 홈페이지">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --ink: #1d1b19;
+      --muted: #6f6a63;
+      --line: #ddd6cc;
+      --accent: #d9542b;
+      --card: #fffdf9;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #151412;
+        --ink: #f1ece4;
+        --muted: #a39d94;
+        --line: #2f2c28;
+        --accent: #ff7a50;
+        --card: #1d1b19;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Pretendard", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+      word-break: keep-all;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: color-mix(in srgb, var(--bg) 85%, transparent);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 60px; }
+    nav .logo { font-weight: 800; letter-spacing: -0.02em; color: var(--ink); text-decoration: none; }
+    nav .logo span { color: var(--accent); }
+    nav ul { list-style: none; display: flex; gap: 22px; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 15px; }
+    nav a:hover { color: var(--ink); }
+
+    header { padding: 96px 0 72px; }
+    .eyebrow { color: var(--accent); font-weight: 600; font-size: 15px; margin-bottom: 14px; }
+    h1 { font-size: clamp(36px, 7vw, 56px); line-height: 1.2; letter-spacing: -0.035em; font-weight: 800; }
+    header p { margin-top: 22px; font-size: 18px; color: var(--muted); max-width: 520px; }
+    .cta { margin-top: 32px; display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; padding: 12px 22px; border-radius: 999px;
+      font-weight: 600; font-size: 15px; text-decoration: none; transition: transform .15s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn.primary { background: var(--ink); color: var(--bg); }
+    .btn.ghost { border: 1px solid var(--line); color: var(--ink); }
+
+    section { padding: 56px 0; border-top: 1px solid var(--line); }
+    h2 { font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 24px; }
+    section > .wrap > p { font-size: 17px; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 10px; }
+    .tag { padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; font-size: 15px; background: var(--card); }
+
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px;
+      transition: border-color .15s, transform .15s;
+    }
+    .card:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .card .num { color: var(--accent); font-weight: 700; font-size: 14px; }
+    .card h3 { margin: 8px 0 6px; font-size: 19px; letter-spacing: -0.02em; }
+    .card p { color: var(--muted); font-size: 15px; }
+
+    .contact a { color: var(--ink); font-weight: 600; text-decoration-color: var(--accent); text-underline-offset: 4px; }
+
+    footer { padding: 40px 0 60px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+
+    @media (max-width: 520px) { nav ul { gap: 14px; } header { padding: 64px 0 48px; } }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="wrap">
+      <a class="logo" href="#">jesssbyj<span>.</span></a>
+      <ul>
+        <li><a href="#about">소개</a></li>
+        <li><a href="#projects">프로젝트</a></li>
+        <li><a href="#contact">연락</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header>
+    <div class="wrap">
+      <p class="eyebrow">안녕하세요 👋</p>
+      <h1>배우고, 만들고,<br>기록하는 사람입니다.</h1>
+      <p>새로운 도구로 재미있는 것들을 만들어 보고 있어요. 이곳에 제가 만든 것과 배운 것을 하나씩 모아 갑니다.</p>
+      <div class="cta">
+        <a class="btn primary" href="#projects">만든 것 보기</a>
+        <a class="btn ghost" href="https://github.com/jesssbyj" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="wrap">
+      <h2>소개</h2>
+      <p>여기에 자기소개를 적어 주세요. 하는 일, 좋아하는 것, 요즘 관심 있는 주제 등을 두세 문장으로 쓰면 좋아요.</p>
+      <div class="tags" style="margin-top:24px">
+        <span class="tag">AI 도구</span>
+        <span class="tag">웹 만들기</span>
+        <span class="tag">디자인</span>
+        <span class="tag">기록하기</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <h2>프로젝트</h2>
+      <div class="cards">
+        <div class="card">
+          <div class="num">01</div>
+          <h3>개인 홈페이지</h3>
+          <p>지금 보고 계신 이 페이지. Claude와 함께 만들어 GitHub Pages로 공개했어요.</p>
+        </div>
+        <div class="card">
+          <div class="num">02</div>
+          <h3>다음 프로젝트</h3>
+          <p>준비 중이에요. 곧 여기에 새로운 작업이 올라옵니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h2>연락</h2>
+      <p>함께 이야기 나누고 싶다면 <a href="https://github.com/jesssbyj" target="_blank" rel="noopener">GitHub</a>에서 찾아 주세요.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">© <span id="y"></span> jesssbyj</div>
+  </footer>
+
+  <script>document.getElementById("y").textContent = new Date().getFullYear();</script>
+</body>
+</html>
